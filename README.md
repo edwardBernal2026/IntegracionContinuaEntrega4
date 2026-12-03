@@ -1,7 +1,21 @@
-# Integración Continua – Entrega proyecto 1 y Entrega proyecto 2
+# Integración Continua – Plataforma de notas con contenedores, Jenkins y CI en la nube
+
+[![Docker CI (GitHub Actions)](https://github.com/edwardBernal2026/IntegracionContinuaEntrega4/actions/workflows/docker-ci.yml/badge.svg)](https://github.com/edwardBernal2026/IntegracionContinuaEntrega4/actions/workflows/docker-ci.yml)
 
 - **Entrega proyecto 1:** dos contenedores comunicados con Docker Compose (`app`: API de notas en Node.js, `db`: PostgreSQL).
 - **Entrega proyecto 2:** pipeline en **Jenkins** (Jenkinsfile) que construye y prueba esos dos contenedores, con Jenkins instalado en un contenedor y configurado como código.
+- **Entrega final:** el mismo flujo en dos servicios de CI en la nube, **CircleCI** y **GitHub Actions**; GitHub Actions además publica las dos imágenes en **GitHub Container Registry**. Los cambios por versión están en [CHANGELOG.md](CHANGELOG.md).
+
+| Motor | Archivo | Se dispara con | Qué hace |
+|-------|---------|----------------|----------|
+| Jenkins (local, en contenedor) | `Jenkinsfile` | Poll SCM cada ~2 min | Revisa la API, construye las dos imágenes, las levanta y prueba la comunicación (reporte JUnit) |
+| CircleCI (nube) | `.circleci/config.yml` | Cada push | Construye, levanta y prueba los dos contenedores (reporte JUnit) |
+| GitHub Actions (nube) | `.github/workflows/docker-ci.yml` | Cada push, pull request y etiqueta `v*` | Construye y prueba; en `main` y en cada versión publica `ghcr.io/edwardbernal2026/notas-app` y `notas-db` |
+
+```bash
+docker pull ghcr.io/edwardbernal2026/notas-app:latest
+docker pull ghcr.io/edwardbernal2026/notas-db:latest
+```
 
 ```
 .
@@ -10,9 +24,11 @@
 ├── scripts/prueba-comunicacion.sh   # ida y vuelta app -> db -> app con curl y nombres de servicio
 ├── docker-compose.yml           # orquestación de los dos contenedores (Entrega 1)
 ├── .env.example                 # plantilla de variables (el .env real no se sube)
-├── Jenkinsfile                  # pipeline de la Entrega 2
+├── Jenkinsfile                  # pipeline de Jenkins (Entrega 2)
 ├── jenkins/                     # servidor Jenkins: Dockerfile, plugins, JCasC y compose
-├── .github/workflows/docker-ci.yml  # pipeline de GitHub Actions de la Entrega 1
+├── .circleci/config.yml         # pipeline de CircleCI (Entrega final)
+├── .github/workflows/docker-ci.yml  # pipeline de GitHub Actions y publicación en GHCR
+├── CHANGELOG.md                 # historial de versiones (versionado semántico)
 └── ejercicio-escenario4/        # ejercicio práctico de clase (app de inventario), solo referencia
 ```
 
