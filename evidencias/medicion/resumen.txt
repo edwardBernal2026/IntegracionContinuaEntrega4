@@ -1,0 +1,8 @@
+Jenkins: 14 builds | duración media 35 s (mín 32, máx 58) | del push al inicio: media 152 s (mín 53, máx 936)
+CircleCI: 6 builds | duración media 47 s (mín 40, máx 66) | del push al inicio: media 5 s (mín 4, máx 5)
+GitHub Actions: 15 builds | duración media 69 s (mín 40, máx 102) | del push al inicio: media 4 s (mín 3, máx 5)
+CircleCI créditos por ejecución: media 7.0 (mín 7, máx 7); 6 ejecuciones en main
+Jenkins: n=14 (fallidos 3) duración mediana 34 s, media 35 s, rango 32-58 s | push→inicio mediana 88 s, rango 53-936 s
+CircleCI: n=6 (fallidos 1) duración mediana 42 s, media 47 s, rango 40-66 s | push→inicio mediana 5 s, rango 4-5 s
+GitHub Actions: n=15 (fallidos 3) duración mediana 73 s, media 69 s, rango 40-102 s | push→inicio mediana 4 s, rango 3-5 s
+   job build-and-test: mediana 45 s (rango 37-70, n=15); job publicar-imagenes: mediana 36 s (rango 24-54, n=7)

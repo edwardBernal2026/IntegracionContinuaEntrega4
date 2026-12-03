@@ -1,0 +1,41 @@
+motor,build,commit,mensaje,resultado,duracion_s,push_a_inicio_s,causa,jobs
+CircleCI,#6,,etiqueta sin .circleci/config.yml,ERRORED,0,0,push de etiqueta,error fetching config - config file .circleci/config.yml could not be located in
+CircleCI,#5,,etiqueta sin .circleci/config.yml,ERRORED,0,0,push de etiqueta,error fetching config - config file .circleci/config.yml could not be located in
+CircleCI,#10,1ef9996,etiqueta v2.1.1,SUCCESS,40,6,push,
+CircleCI,#9,1ef9996,CHANGELOG: versión 2.1.1,SUCCESS,40,4,push,
+CircleCI,#3,5c6d345,Fix: GET /notas/:id vuelve a buscar el id recibido,SUCCESS,44,5,push,
+CircleCI,#4,ad60d93,CHANGELOG con versionado semántico de las tres entregas,SUCCESS,40,5,push,
+CircleCI,#1,cb67210,README: badge de estado de CircleCI,SUCCESS,51,5,push,
+CircleCI,#2,d25378e,Bug: GET /notas/:id busca un id equivocado,FAILURE,40,5,push,
+CircleCI,#8,f5baff3,Mantenimiento de CI: upload-artifact v7 (Node 24) y CircleCI prueba también las etiquetas de versión,SUCCESS,66,5,push,
+GitHub Actions,#2,0943c6d,Jenkinsfile: guardar el reporte de la prueba de comunicación como artefacto,SUCCESS,52,4,push,build-and-test 47s
+GitHub Actions,#17,1ef9996,etiqueta v2.1.1,SUCCESS,92,6,push,build-and-test 46s; publicar-imagenes 37s
+GitHub Actions,#16,1ef9996,CHANGELOG: versión 2.1.1,SUCCESS,75,4,push,build-and-test 44s; publicar-imagenes 24s
+GitHub Actions,#5,2deb64e,Prueba de comunicación con reporte JUnit publicado en Jenkins,SUCCESS,51,5,push,build-and-test 47s
+GitHub Actions,#6,39f5c45,Bug: la API lee el campo text en lugar de texto al guardar una nota,FAILURE,40,3,push,build-and-test 37s
+GitHub Actions,#3,428fda3,Bug: la API busca la base de datos en localhost en lugar del servicio db,FAILURE,73,4,push,build-and-test 70s
+GitHub Actions,#12,5c6d345,Fix: GET /notas/:id vuelve a buscar el id recibido,SUCCESS,86,4,push,build-and-test 45s; publicar-imagenes 33s
+GitHub Actions,#9,69a4ee8,README: los tres motores de CI y las imágenes publicadas en GHCR,SUCCESS,97,4,push,build-and-test 51s; publicar-imagenes 38s
+GitHub Actions,#7,720229f,Fix: la API vuelve a leer el campo texto,SUCCESS,48,4,push,build-and-test 43s
+GitHub Actions,#4,973f79a,Fix: la API vuelve a usar el nombre del servicio db,SUCCESS,47,4,push,build-and-test 44s
+GitHub Actions,#8,a055e69,CircleCI como servicio de CI en la nube y publicación de las imágenes en GitHub Container Registry,SUCCESS,102,4,push,build-and-test 39s; publicar-imagenes 54s
+GitHub Actions,#14,ad60d93,etiqueta v2.1.0,SUCCESS,91,7,push,build-and-test 49s; publicar-imagenes 35s
+GitHub Actions,#13,ad60d93,CHANGELOG con versionado semántico de las tres entregas,SUCCESS,83,5,push,build-and-test 49s; publicar-imagenes 27s
+GitHub Actions,#1,b1c0655,Entrega 2: proyecto de la Entrega 1 con pipeline de Jenkins y Jenkins como código,SUCCESS,49,4,push,build-and-test 44s
+GitHub Actions,#10,cb67210,README: badge de estado de CircleCI,SUCCESS,81,4,push,build-and-test 38s; publicar-imagenes 36s
+GitHub Actions,#11,d25378e,Bug: GET /notas/:id busca un id equivocado,FAILURE,51,4,push,build-and-test 46s
+GitHub Actions,#15,f5baff3,Mantenimiento de CI: upload-artifact v7 (Node 24) y CircleCI prueba también las etiquetas de versión,SUCCESS,95,5,push,build-and-test 50s; publicar-imagenes 37s
+Jenkins,#2,0943c6d,Jenkinsfile: guardar el reporte de la prueba de comunicación como artefacto,SUCCESS,37,174,Started by an SCM change,
+Jenkins,#15,1ef9996,CHANGELOG: versión 2.1.1,SUCCESS,34,104,Started by an SCM change,
+Jenkins,#5,2deb64e,Prueba de comunicación con reporte JUnit publicado en Jenkins,SUCCESS,34,115,Started by an SCM change,
+Jenkins,#6,39f5c45,Bug: la API lee el campo text en lugar de texto al guardar una nota,FAILURE,33,71,Started by an SCM change,
+Jenkins,#3,428fda3,Bug: la API busca la base de datos en localhost en lugar del servicio db,FAILURE,58,65,Started by an SCM change,
+Jenkins,#12,5c6d345,Fix: GET /notas/:id vuelve a buscar el id recibido,SUCCESS,34,80,Started by an SCM change,
+Jenkins,#9,69a4ee8,README: los tres motores de CI y las imágenes publicadas en GHCR,SUCCESS,34,79,Started by an SCM change,
+Jenkins,#7,720229f,Fix: la API vuelve a leer el campo texto,SUCCESS,32,71,Started by an SCM change,
+Jenkins,#4,973f79a,Fix: la API vuelve a usar el nombre del servicio db,SUCCESS,35,53,Started by an SCM change,
+Jenkins,#8,a055e69,CircleCI como servicio de CI en la nube y publicación de las imágenes en GitHub Container Registry,SUCCESS,33,936,Started by an SCM change,
+Jenkins,#13,ad60d93,CHANGELOG con versionado semántico de las tres entregas,SUCCESS,33,58,Started by an SCM change,
+Jenkins,#10,cb67210,README: badge de estado de CircleCI,SUCCESS,33,97,Started by an SCM change,
+Jenkins,#11,d25378e,Bug: GET /notas/:id busca un id equivocado,FAILURE,32,122,Started by an SCM change,
+Jenkins,#14,f5baff3,Mantenimiento de CI: upload-artifact v7 (Node 24) y CircleCI prueba también las etiquetas de versión,SUCCESS,32,109,Started by an SCM change,

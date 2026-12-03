@@ -14,6 +14,9 @@ Al lado de cada cambio va el commit que lo introdujo.
 
 ## [Sin publicar]
 
+### Agregado
+- `evidencias/medicion/`: el script `medir_tiempos.py`, que consulta las APIs de Jenkins, GitHub Actions y CircleCI, y los datos que produjo (`tiempos.csv` y `resumen.txt`), en los que se basa la comparación de los tres motores.
+
 ### Cambiado
 - `.mailmap` une las dos formas del nombre del autor («Edward» y «Edward Alonso Aguirre Bernal», mismo correo) para que `git shortlog` muestre un solo integrante.
 
