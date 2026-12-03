@@ -1,0 +1,48 @@
+# CircleCI (servicio de CI en la nube 1): construye y prueba los dos contenedores
+# de la Entrega 1 en cada push, igual que el Jenkinsfile y GitHub Actions.
+version: 2.1
+
+jobs:
+  construir-y-probar:
+    machine:
+      image: ubuntu-2404:current   # máquina virtual con Docker y Docker Compose
+    resource_class: medium
+    environment:
+      TAG: circleci
+    steps:
+      - checkout
+      - run:
+          name: Crear .env desde la plantilla (el .env real no está en el repositorio)
+          command: |
+            cp .env.example .env
+            sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-$(openssl rand -hex 16)}/" .env
+      - run:
+          name: Versiones de Docker y Compose
+          command: docker --version && docker compose version
+      - run:
+          name: Validar docker-compose.yml
+          command: docker compose config --quiet
+      - run:
+          name: Construir las dos imágenes (app y db)
+          command: docker compose build
+      - run:
+          name: Levantar los dos contenedores
+          command: docker compose up -d --wait --wait-timeout 90 && docker compose ps
+      - run:
+          name: Prueba de comunicación app -> db -> app (curl)
+          command: JUNIT=test-results/comunicacion/prueba-comunicacion.xml sh scripts/prueba-comunicacion.sh
+      - store_test_results:
+          path: test-results
+      - store_artifacts:
+          path: test-results
+      - run:
+          name: Logs y limpieza
+          when: always
+          command: |
+            docker compose logs --no-color --tail 30 || true
+            docker compose down -v || true
+
+workflows:
+  ci:
+    jobs:
+      - construir-y-probar

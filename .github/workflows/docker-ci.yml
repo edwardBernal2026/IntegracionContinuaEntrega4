@@ -1,9 +1,16 @@
+# GitHub Actions (servicio de CI en la nube 2): construye y prueba los dos contenedores
+# en cada push y pull request; en main y en cada etiqueta vX.Y.Z publica las dos
+# imágenes en GitHub Container Registry (ghcr.io).
 name: Docker CI
 
 on:
   push:
     branches: ["**"]
+    tags: ["v*"]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
@@ -32,7 +39,14 @@ jobs:
         run: docker compose up -d --build --wait
 
       - name: Prueba de comunicación app -> db (ida y vuelta)
-        run: sh scripts/prueba-comunicacion.sh
+        run: JUNIT=reportes/prueba-comunicacion.xml sh scripts/prueba-comunicacion.sh
+
+      - name: Guardar el reporte de la prueba
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-comunicacion
+          path: reportes/
 
       - name: Logs de los contenedores
         if: always()
@@ -41,3 +55,38 @@ jobs:
       - name: Apagar los servicios
         if: always()
         run: docker compose down -v
+
+  publicar-imagenes:
+    # Solo si las pruebas pasaron y el push es a main o a una etiqueta de versión
+    needs: build-and-test
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v5
+
+      - name: Iniciar sesión en GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Construir y publicar notas-app y notas-db
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            ETIQUETAS="${GITHUB_REF_NAME#v} latest"
+          else
+            ETIQUETAS="main sha-${GITHUB_SHA::7}"
+          fi
+          for SERVICIO in app db; do
+            IMAGEN="ghcr.io/${OWNER}/notas-${SERVICIO}"
+            docker build ./${SERVICIO} -t "${IMAGEN}:build" \
+              --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+              --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+              --label "org.opencontainers.image.description=Contenedor ${SERVICIO} de la plataforma de notas (Integración Continua)"
+            for E in ${ETIQUETAS}; do
+              docker tag "${IMAGEN}:build" "${IMAGEN}:${E}"
+              docker push "${IMAGEN}:${E}"
+            done
+          done
