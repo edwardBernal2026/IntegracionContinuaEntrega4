@@ -12,6 +12,11 @@ Cada versión tiene su etiqueta en GitHub (`v1.0.0`, `v2.0.0`, `v2.1.0`, `v2.1.1
 corresponden a las tres entregas del curso; 2.1.1 es una corrección posterior a la entrega final.
 Al lado de cada cambio va el commit que lo introdujo.
 
+## [Sin publicar]
+
+### Cambiado
+- `.mailmap` une las dos formas del nombre del autor («Edward» y «Edward Alonso Aguirre Bernal», mismo correo) para que `git shortlog` muestre un solo integrante.
+
 ## [2.1.1] - 2026-12-03 - Mantenimiento de la CI
 
 Versión PATCH: corrige avisos y huecos de la CI sin agregar funcionalidad.
