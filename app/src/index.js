@@ -51,7 +51,7 @@ app.get('/notas', async (_req, res) => {
 // Leer una nota por id
 app.get('/notas/:id', async (req, res) => {
   const { rows } = await pool.query('SELECT id, texto, creada_en FROM notas WHERE id = $1', [
-    req.params.id,
+    req.params.id + 1, // ERROR a propósito: concatena texto ("1" + 1 = "11") y busca otra nota
   ]);
   if (rows.length === 0) return res.status(404).json({ error: 'No encontrada' });
   res.json(rows[0]);
