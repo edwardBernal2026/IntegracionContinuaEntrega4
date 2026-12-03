@@ -1,6 +1,7 @@
 # Integración Continua – Plataforma de notas con contenedores, Jenkins y CI en la nube
 
 [![Docker CI (GitHub Actions)](https://github.com/edwardBernal2026/IntegracionContinuaEntrega4/actions/workflows/docker-ci.yml/badge.svg)](https://github.com/edwardBernal2026/IntegracionContinuaEntrega4/actions/workflows/docker-ci.yml)
+[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/L2XMALb8vE1kHoaHeqXQ65/YEqcx3RwE1nDbkSBrBgzJc/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/L2XMALb8vE1kHoaHeqXQ65/YEqcx3RwE1nDbkSBrBgzJc/tree/main)
 
 - **Entrega proyecto 1:** dos contenedores comunicados con Docker Compose (`app`: API de notas en Node.js, `db`: PostgreSQL).
 - **Entrega proyecto 2:** pipeline en **Jenkins** (Jenkinsfile) que construye y prueba esos dos contenedores, con Jenkins instalado en un contenedor y configurado como código.
