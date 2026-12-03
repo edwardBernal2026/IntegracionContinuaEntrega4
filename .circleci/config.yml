@@ -45,4 +45,8 @@ jobs:
 workflows:
   ci:
     jobs:
-      - construir-y-probar
+      - construir-y-probar:
+          # Corre en todas las ramas y también en las etiquetas de versión (vX.Y.Z)
+          filters:
+            tags:
+              only: /^v.*/
