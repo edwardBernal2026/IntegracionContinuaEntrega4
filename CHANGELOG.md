@@ -8,8 +8,17 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - **MINOR**: funcionalidad nueva compatible (por ejemplo, un servicio de CI más).
 - **PATCH**: correcciones compatibles.
 
-Cada versión corresponde a una entrega del curso y tiene su etiqueta en GitHub (`v1.0.0`, `v2.0.0`, `v2.1.0`).
+Cada versión tiene su etiqueta en GitHub (`v1.0.0`, `v2.0.0`, `v2.1.0`, `v2.1.1`). Las versiones 1.0.0, 2.0.0 y 2.1.0
+corresponden a las tres entregas del curso; 2.1.1 es una corrección posterior a la entrega final.
 Al lado de cada cambio va el commit que lo introdujo.
+
+## [2.1.1] - 2026-12-03 - Mantenimiento de la CI
+
+Versión PATCH: corrige avisos y huecos de la CI sin agregar funcionalidad.
+
+### Corregido
+- GitHub Actions usaba `actions/upload-artifact@v4`, que corre en Node.js 20 y generaba el aviso «Node.js 20 is deprecated»; ahora usa `@v7`, que corre en Node.js 24 (`f5baff3`).
+- CircleCI no ejecutaba el workflow en las etiquetas de versión (pipeline «Not Run» en `v2.1.0`); ahora el job tiene un filtro de etiquetas `/^v.*/` y prueba cada versión publicada (`f5baff3`).
 
 ## [2.1.0] - 2026-12-03 - Entrega final (Escenario 7)
 
@@ -62,6 +71,7 @@ y la raíz quedó con los dos contenedores de la Entrega 1 más Jenkins.
 - Pipeline de GitHub Actions que construye y prueba los dos contenedores (`0aa8c62`).
 - README con los pasos para levantar los contenedores (`09cedcf`).
 
+[2.1.1]: https://github.com/edwardBernal2026/IntegracionContinuaEntrega4/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/edwardBernal2026/IntegracionContinuaEntrega4/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/edwardBernal2026/IntegracionContinuaEntrega4/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/edwardBernal2026/IntegracionContinuaEntrega4/releases/tag/v1.0.0
